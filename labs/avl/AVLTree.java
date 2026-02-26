@@ -4,256 +4,233 @@ import java.util.LinkedList;
 
 public class AVLTree<T extends Comparable<T>> {
 
-	/*
-	 * For the AVL Lab, find all 'FIXME's and supply the code asked for.
-	 */
+    private TreeNode<T> root;
+    public int size;
 
-	private TreeNode<T> root;
-	public int size;
+    public AVLTree() {
+        this.root = null;
+        this.size = 0;
+    }
 
-	public AVLTree() {
-		this.root = null;
-		this.size = 0;
-	}
+    ////////////////////////////////////////////////////////
+    // FIRST AFTER (NEW METHOD)
 
-	////////////////////////////////////////////////////////
+    public T firstAfter(T v) {
+        TreeNode<T> current = root;
+        T answer = null;
 
-	//
-	// exists()
-	// Check whether a specified value exists in the set
-	//
-	public boolean exists(T value) {
-		return false;
-	}
+        while (current != null) {
+            int cmp = current.value.compareTo(v);
 
-	//
-	// existsHelper()
-	// (Optionally) recursive procedure to traverse a tree
-	// rooted at "root" to find a specified value.
-	//
-	// RETURNS: true if the value is found, else false
-	//
-	private boolean existsHelper(T value, TreeNode<T> root) {
-		return false;
-	}
+            if (cmp < 0) {
+                // current.value < v → too small → go right
+                current = current.right;
+            } else {
+                // current.value >= v → possible answer
+                answer = current.value;
+                current = current.left; // try to find smaller valid one
+            }
+        }
 
-	////////////////////////////////////////////////////////
+        return answer; // null if none exists
+    }
 
-	//
-	// min()
-	// Return the minimum value in the set
-	//
-	// If the set is empty, result is undefined.
-	//
-	public T min() {
-		return null;
-	}
+    ////////////////////////////////////////////////////////
 
-	//
-	// minValueInSubTree()
-	// Find the smallest value in the subtree rooted at
-	// the specified node.
-	//
-	// ASSUMED: root is not null.
-	//
-	private T minValueInSubtree(TreeNode<T> root) {
-		return null;
-	}
+    public boolean exists(T value) {
+        return existsHelper(value, root);
+    }
 
-	//
-	// max()
-	// Return the maximum value in the set
-	//
-	// If the set is empty, result is undefined.
-	//
+    private boolean existsHelper(T value, TreeNode<T> root) {
+        if (root == null) return false;
 
-	public T max() {
-		return null;
-	}
+        int cmp = value.compareTo(root.value);
 
-	//
-	// maxValueInSubTree()
-	// Find the largest value in the subtree rooted at
-	// the specified node.
-	//
-	// ASSUMED: root is not null.
-	//
-	private T maxValueInSubtree(TreeNode<T> root) {
-		return null;	
-	}
+        if (cmp == 0) return true;
+        if (cmp < 0) return existsHelper(value, root.left);
+        else return existsHelper(value, root.right);
+    }
 
-	////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////
 
-	//
-	// insert()
-	// Insert the specified value in the set if it does not
-	// already exist.
-	//
-	// RETURNS: the size of the set after insertion.
-	//
-	public int insert(T value) {
-		return -1;
-	}
+    public T min() {
+        if (root == null) return null;
+        return minValueInSubtree(root);
+    }
 
-	//
-	// insertHelper()
-	// Recursive procedure to insert a value into the subtree
-	// rooted at "root". If value is already present in the
-	// tree, nothing is inserted.
-	//
-	// RETURNS: root node of subtree after insertion
-	//
-	// FIXME: add the necessary code to this function
-	// to maintain height and rebalance the tree when
-	// a node is inserted.
-	//
-	private TreeNode<T> insertHelper(T value, TreeNode<T> root) {
-		return null;
-	}
+    private T minValueInSubtree(TreeNode<T> root) {
+        while (root.left != null) {
+            root = root.left;
+        }
+        return root.value;
+    }
 
-	////////////////////////////////////////////////////////
+    public T max() {
+        if (root == null) return null;
+        return maxValueInSubtree(root);
+    }
 
-	//
-	// remove()
-	// Remove a value from the set if it is present
-	//
-	public void remove(T value) {
-		return;
-	}
+    private T maxValueInSubtree(TreeNode<T> root) {
+        while (root.right != null) {
+            root = root.right;
+        }
+        return root.value;
+    }
 
-	//
-	// removeHelper()
-	// Recursive procedure to remove a value from the
-	// subtree rooted at "root", if it exists.
-	//
-	// RETURNS root node of subtree after insertion
-	//
-	// FIXME: add the necessary code to this function
-	// to maintain height and rebalance the tree when
-	// a node is removed.
-	//
-	private TreeNode<T> removeHelper(T value, TreeNode<T> root) {
-		return null;
-	}
+    ////////////////////////////////////////////////////////
 
-	////////////////////////////////////////////////////////
-	//
-	// INTERNAL METHODS FOR MAINTAINING BALANCE
-	//
+    public int insert(T value) {
+        if (!exists(value)) {
+            root = insertHelper(value, root);
+            size++;
+        }
+        return size;
+    }
 
-	// updateHeight()
-	//
-	// Recompute the height of the subtree rooted at "root",
-	// assuming that its left and right children (if any)
-	// have correct heights for their respective subtrees.
-	//
-	// EFFECT: Set the root's height field to the updated value
-	//
-	private void updateHeight(TreeNode<T> root) {
-		// FIXME: fill in the update code
-	}
+    private TreeNode<T> insertHelper(T value, TreeNode<T> root) {
 
-	//
-	// getBalance()
-	// Return the balance factor of a subtree rooted at "root"
-	// (left subtree height - right subtree height)
-	//
-	private int getBalance(TreeNode<T> root) {
-		// FIXME: fill in the balance computation
-		return 0;
-	}
+        if (root == null) {
+            return new TreeNode<>(value);
+        }
 
-	//
-	// rebalance()
-	//
-	// Rebalance an AVL subtree, rooted at "root", that has possibly
-	// been unbalanced by a single node's insertion or deletion.
-	//
-	// RETURNS: the root of the subtree after rebalancing
-	//
-	private TreeNode<T> rebalance(TreeNode<T> root) {
-		// FIXME: fill in the rebalancing code
-		return null;
-	}
+        int cmp = value.compareTo(root.value);
 
-	//
-	// rightRotate() (Clockwise)
-	// Perform a right rotation on a tree rooted at "root"
-	// The tree's root is assumed to have a left child.
-	//
-	// Tree Before: Tree After:
-	// c (root) b
-	// / \ / \
-	// b t4 a c
-	// / \ / \ / \
-	// a t3 t1 t2 t3 t4
-	// / \
-	// t1 t2
-	//
-	// RETURNS: the new root after rotation.
-	//
-	private TreeNode<T> rightRotate(TreeNode<T> root) {
-		// FIXME: fill in the rotation code
-		return null;
-	}
+        if (cmp < 0) {
+            root.left = insertHelper(value, root.left);
+        } else if (cmp > 0) {
+            root.right = insertHelper(value, root.right);
+        } else {
+            return root;
+        }
 
-	//
-	// leftRotate()
-	// Perform a left rotation on a tree rooted at "root"
-	// The tree's root is assumed to have a right child.
-	//
-	// Tree Before: Tree After:
-	// (root)
-	// / \ / \
-	// ? ? ? ?
-	// ... ... / \ / \
-	// ? ? ? ?
-	//
-	//
-	//
-	// RETURNS: the new root after rotation.
-	//
-	private TreeNode<T> leftRotate(TreeNode<T> root) {
-		// FIXME: fill in the rotation code
-		return null;
-	}
+        updateHeight(root);
+        return rebalance(root);
+    }
 
-	/////////////////////////////////////////////////////////////
-	//
-	// METHODS USED TO VALIDATE CORRECTNESS OF TREE
-	// (You should not have to touch these)
-	//
+    ////////////////////////////////////////////////////////
 
-	//
-	// getRoot()
-	// Return the root node of the tree (for validation only!)
-	//
-	public TreeNode<T> getRoot() {
-		return this.root;
-	}
+    public void remove(T value) {
+        if (exists(value)) {
+            root = removeHelper(value, root);
+            size--;
+        }
+    }
 
-	//
-	// enumerate()
-	// Return the contents of the tree as an ordered list
-	//
-	public LinkedList<T> enumerate() {
-		return enumerateHelper(this.root);
-	}
+    private TreeNode<T> removeHelper(T value, TreeNode<T> root) {
 
-	//
-	// enumerateHelper()
-	// Enumerate the contents of the tree rooted at "root" in order
-	// as a linked list
-	//
-	private LinkedList<T> enumerateHelper(TreeNode<T> root) {
-		if (root == null) {
-			return new LinkedList<T>();
-		} else {
-			LinkedList<T> list = enumerateHelper(root.left);
-			list.addLast(root.value);
-			list.addAll(enumerateHelper(root.right));
+        if (root == null) return null;
 
-			return list;
-		}
-	}
+        int cmp = value.compareTo(root.value);
+
+        if (cmp < 0) {
+            root.left = removeHelper(value, root.left);
+        } else if (cmp > 0) {
+            root.right = removeHelper(value, root.right);
+        } else {
+
+            if (root.left == null || root.right == null) {
+                root = (root.left != null) ? root.left : root.right;
+            } else {
+                T successor = minValueInSubtree(root.right);
+                root.value = successor;
+                root.right = removeHelper(successor, root.right);
+            }
+        }
+
+        if (root == null) return null;
+
+        updateHeight(root);
+        return rebalance(root);
+    }
+
+    ////////////////////////////////////////////////////////
+    // BALANCE METHODS
+
+    private void updateHeight(TreeNode<T> root) {
+        int leftHeight = (root.left == null) ? -1 : root.left.height;
+        int rightHeight = (root.right == null) ? -1 : root.right.height;
+        root.height = 1 + Math.max(leftHeight, rightHeight);
+    }
+
+    private int getBalance(TreeNode<T> root) {
+        if (root == null) return 0;
+
+        int leftHeight = (root.left == null) ? -1 : root.left.height;
+        int rightHeight = (root.right == null) ? -1 : root.right.height;
+
+        return leftHeight - rightHeight;
+    }
+
+    private TreeNode<T> rebalance(TreeNode<T> root) {
+
+        int balance = getBalance(root);
+
+        if (balance > 1) {
+            if (getBalance(root.left) < 0) {
+                root.left = leftRotate(root.left);
+            }
+            return rightRotate(root);
+        }
+
+        if (balance < -1) {
+            if (getBalance(root.right) > 0) {
+                root.right = rightRotate(root.right);
+            }
+            return leftRotate(root);
+        }
+
+        return root;
+    }
+
+    ////////////////////////////////////////////////////////
+    // ROTATIONS
+
+    private TreeNode<T> rightRotate(TreeNode<T> root) {
+
+        TreeNode<T> newRoot = root.left;
+        TreeNode<T> temp = newRoot.right;
+
+        newRoot.right = root;
+        root.left = temp;
+
+        updateHeight(root);
+        updateHeight(newRoot);
+
+        return newRoot;
+    }
+
+    private TreeNode<T> leftRotate(TreeNode<T> root) {
+
+        TreeNode<T> newRoot = root.right;
+        TreeNode<T> temp = newRoot.left;
+
+        newRoot.left = root;
+        root.right = temp;
+
+        updateHeight(root);
+        updateHeight(newRoot);
+
+        return newRoot;
+    }
+
+    ////////////////////////////////////////////////////////
+
+    public TreeNode<T> getRoot() {
+        return this.root;
+    }
+
+    public LinkedList<T> enumerate() {
+        return enumerateHelper(this.root);
+    }
+
+    private LinkedList<T> enumerateHelper(TreeNode<T> root) {
+        if (root == null) {
+            return new LinkedList<T>();
+        } else {
+            LinkedList<T> list = enumerateHelper(root.left);
+            list.addLast(root.value);
+            list.addAll(enumerateHelper(root.right));
+            return list;
+        }
+    }
 }
